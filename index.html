@@ -43,7 +43,9 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10p
 @media(min-width:681px){header .btn{min-width:226px}}header .btn{min-height:44px;padding:8px 18px;background:var(--si);color:var(--st)}#men{display:none;width:48px;height:48px;border:0;background:none;padding:12px 10px;cursor:pointer;flex-direction:column;justify-content:space-between;color:inherit}#men i{display:block;height:4px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
 #men[aria-expanded=true] i:nth-child(1){transform:translateY(10px) rotate(45deg)}#men[aria-expanded=true] i:nth-child(2){opacity:0}#men[aria-expanded=true] i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
 @media(max-width:1120px){#men{display:flex;order:3}header .in{gap:12px}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);color:#fff;padding:8px max(16px,4vw) 20px;flex-direction:column;gap:0}nav.on{display:flex}nav a{font:400 27px/1.1 Anton,Impact,sans-serif;padding:14px 0;border-bottom:1px solid #3a453a}nav a:hover{background-size:0}}
-@media(max-width:680px){header .in{min-height:60px}header .btn{display:none}#natal{font-size:14px;padding:7px 10px}}
+@media(max-width:680px){header{top:-58px;padding-bottom:0}header .in{flex-wrap:wrap;gap:0;min-height:0;padding-inline:0}.logo{height:58px;padding-left:16px}#men{display:none}header .btn{display:none}
+nav,nav.on{display:flex;position:static;flex:0 0 100%;flex-direction:row;gap:8px;padding:6px 16px 10px;overflow-x:auto;scrollbar-width:none;background:none;color:inherit}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:grid;place-items:center;min-height:44px;font:700 16px/1 Barlow,Arial,sans-serif;padding:0 16px;border:2px solid currentColor;border-radius:99px;background:none}nav a[aria-current]{background:var(--si);color:var(--st);border-color:var(--si)}#natal{font-size:14px;padding:7px 10px}}
 </style>
 <p id="natal" hidden>Presente de Natal? Confirme o estoque de hoje.</p>
 <header><div class="in"><a class="logo" href="#inicio"><img src="logo.jpg" alt="" width="46" height="46">El Fuego Games</a>
@@ -54,12 +56,12 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10p
 #inicio{background:var(--st);color:var(--si);transition:background .5s,color .5s;overflow:clip}
 #inicio .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px 28px;align-items:center;padding-bottom:36px;min-height:min(720px,86vh)}
 #inicio h1{font-size:clamp(38px,5vw,64px)}
-.sel{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin:26px 0 22px}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
 .sel button{font:700 16px/1.1 Barlow,Arial,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:99px;min-height:46px;padding:8px 16px;cursor:pointer;transition:transform .15s}.sel button:active{transform:scale(.93)}
 .sel [aria-pressed=true]{background:var(--si);color:var(--st);border-color:var(--si)}
 #ficha{min-height:112px}#ficha h2{font-size:clamp(25px,2.7vw,34px)}#ficha p{max-width:44ch;margin-top:6px}#ficha b{font-size:21px}
 .acao{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px}.acao>span{font-weight:700}
-#palco{position:relative;aspect-ratio:1/1.02;container-type:inline-size;perspective:1100px;width:100%;max-width:620px;margin:auto}
+#palco{touch-action:pan-y;position:relative;aspect-ratio:1/1.02;container-type:inline-size;perspective:1100px;width:100%;max-width:620px;margin:auto}
 #palavra{position:absolute;inset:4% -20% auto;text-align:center;font:400 46cqw/.9 Anton,Impact,sans-serif;color:var(--big);transition:color .5s;white-space:nowrap;transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-8px))}
 #palco canvas{position:absolute;left:0;width:100%;bottom:24%;height:76%;pointer-events:none}
 .item{position:absolute;left:0;right:0;bottom:30%;display:flex;justify-content:center;align-items:end;transform:translateY(80%) scale(.55);opacity:0;transition:transform .3s ease-in,opacity .2s .1s;transform-style:preserve-3d}
@@ -76,8 +78,8 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10p
 .b3 .r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}.b3 .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
 .b3 .c{left:0;width:100%;height:var(--d);top:calc(50% - var(--d)/2);background:#2546c0;transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
 .item .b3{--w:56cqw;--ry:calc(var(--mx,0)*26deg - 20deg);--rx:calc(var(--my,0)*-10deg - 8deg)}
-@media(max-width:760px){#inicio .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:22px}#palco{order:-1;max-width:430px;width:94%}#inicio h1{font-size:clamp(33px,9.6vw,46px)}.sel{grid-template-columns:auto auto auto auto;justify-content:space-between;gap:6px;margin:16px 0}#ficha{min-height:104px}}
-@media(max-width:680px){#inicio .in{padding-top:6px;padding-bottom:30px;gap:8px}#palco{width:min(82vw,42svh);min-width:225px}.sel button{padding:8px clamp(8px,3.2vw,15px);font-size:clamp(14px,4vw,16px)}#inicio .acao .btn{width:100%}}
+@media(max-width:760px){#inicio .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:22px}#palco{order:-1;max-width:430px;width:94%}#inicio h1{font-size:clamp(33px,9.6vw,46px)}.sel{margin:16px 0}#ficha{min-height:104px}}
+@media(max-width:680px){#inicio .in{padding-top:6px;padding-bottom:30px;gap:8px}#palco{width:min(82vw,42svh);min-width:225px}.sel{gap:12px;align-items:center;margin:14px 0 16px}.sel button{flex:none;width:46px;height:46px;padding:0;font-size:0;background:var(--c);border:3px solid #10150f;border-radius:50%;box-shadow:0 5px 0 #10150f}.sel button[aria-pressed=true]{background:var(--c);border-color:#fff;transform:translateY(4px);box-shadow:0 1px 0 #10150f}.sel::after{content:"Aperte ou deslize";font-weight:700;font-size:15px}#inicio .acao .btn{width:100%}}
 </style>
 <main>
 <section id="inicio" aria-label="Escolha pelo controle"><div class="in">
@@ -163,8 +165,9 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 #estante .b3{--w:70cqw;transform-origin:50% 100%;--rx:-4deg;--ry:-32deg;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}#estante button:hover .b3{--ry:-14deg}
 #estante [aria-pressed=true] .b3{--ry:0deg;--rx:0deg;transform:translateY(-6px) scale(1.13) rotateY(0)}
 #estante .tag{position:absolute;top:-14px;background:var(--fire);color:#fff;padding:5px 12px;border-radius:5px;opacity:0;transform:translateY(16px);transition:.3s}#estante .rec .tag{opacity:1;transform:none}
-#det{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 40px;align-items:center;margin-top:50px}#det .cap{font:400 clamp(56px,7.5vw,96px)/1 Anton,Impact,sans-serif;color:var(--fire);white-space:nowrap}#det h3{font-size:30px}#det .v{font-weight:700}
-@media(max-width:820px){#quiz{grid-template-columns:minmax(0,1fr)}#estante{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px;row-gap:0}#estante button:nth-child(-n+2){border-bottom:16px solid var(--ink)}#estante button:nth-child(n+3){padding-top:84px}#estante button:nth-child(n+3) .tag{top:14px}#det{grid-template-columns:minmax(0,1fr);margin-top:40px;gap:8px}#det .btn{margin-top:10px}}
+.bol{display:none;justify-content:center;gap:10px;margin-top:32px}.bol i{width:10px;height:10px;border-radius:50%;background:#c3ccc3;transition:.2s}.bol i.on{width:30px;border-radius:6px;background:var(--fire)}#det{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 40px;align-items:center;margin-top:50px}#det .cap{font:400 clamp(56px,7.5vw,96px)/1 Anton,Impact,sans-serif;color:var(--fire);white-space:nowrap}#det h3{font-size:30px}#det .v{font-weight:700}
+@media(max-width:820px){#quiz{grid-template-columns:minmax(0,1fr)}#estante{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px -16px 0;padding-inline:14%}#estante::-webkit-scrollbar{display:none}#estante button{flex:0 0 100%;scroll-snap-align:center;padding-top:74px}#estante .b3{--w:74cqw}#estante .tag{top:6px;font-size:17px}
+.bol{display:flex!important}#det{grid-template-columns:minmax(0,1fr);margin-top:20px;gap:6px}#det .btn{margin-top:10px}}
 </style>
 <section id="ps5" class="band"><div class="in">
   <h2>Três respostas e a caixa certa vem até você</h2>
@@ -174,6 +177,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
     <fieldset><legend>Quer jogos inclusos?</legend><div class="sw2"><label><input type="radio" id="j1" name="jogos" value="1">Sim</label><label><input type="radio" id="j0" name="jogos" value="0" checked>Não precisa</label></div></fieldset>
   </form>
   <div id="estante" role="group" aria-label="Modelos de PS5"></div>
+  <div class="bol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div id="det" aria-live="polite"><div class="cap"></div><div><h3></h3><p class="d"></p></div><a class="btn" href="https://wa.me/5511992346138" target="_blank" rel="noopener">Quero este PS5</a></div>
 </div></section>
 
@@ -248,7 +252,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 #fone>div{background:#efe9df;border-radius:26px;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
 #fone .tp{background:#17633f;color:#fff;display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:700}#fone .tp img{border-radius:50%}
 #bal{white-space:pre-wrap;overflow-wrap:anywhere;background:#d5f8c8;border-radius:14px 14px 3px 14px;margin:auto 16px 16px 40px;padding:12px 16px;font-size:16px;line-height:1.45}
-#fone .btn{margin:0 16px 16px}@media(max-width:760px){#vender .in{grid-template-columns:minmax(0,1fr)}#fone>div{min-height:0}#bal{margin-top:26px}}
+#fone .btn{margin:0 16px 16px}@media(max-width:760px){#vender .in{grid-template-columns:minmax(0,1fr)}#fone{background:none;box-shadow:none;padding:0;border-radius:14px}#fone>div{min-height:0;border-radius:14px}#fone .tp{display:none}#bal{margin:16px 16px 14px 28px}}
 </style>
 <section id="vender" class="band"><div class="in">
   <div><h2>Seu usado parado vale uma conversa</h2><p class="lead">Preencha e veja a mensagem se escrever sozinha. Depois é só anexar as fotos.</p>
@@ -277,7 +281,7 @@ details{border-bottom:2px solid var(--ink)}summary{cursor:pointer;font-weight:70
 #fim{background:var(--ink);color:#fff;text-align:center;padding-bottom:0}#fim h2{font-size:clamp(44px,9vw,120px)}#fim .acao{justify-content:center;margin:26px 0 0}
 #fc{display:block;width:100%;height:clamp(180px,26vw,340px);margin-top:10px}
 footer{background:var(--fire);background:#c42c06;color:#fff;padding-block:22px 30px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:6px 28px}footer .leg{flex-basis:100%}
-@media(min-width:681px){#barra{display:none!important}}#barra{position:sticky;bottom:0;z-index:8;display:flex;justify-content:flex-end;align-items:flex-end;padding-right:24px}
+@media(min-width:681px){#barra{display:none!important}}#aviso{position:fixed;z-index:20;left:14px;right:14px;bottom:104px;background:var(--ink);color:#fff;border:2px solid var(--mint);border-radius:10px;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:12px;font-size:15px}#aviso[hidden]{display:none}#aviso a{color:var(--mint);font-weight:700;padding:12px 0;margin-left:auto}#aviso button{width:44px;height:44px;border:0;background:none;color:#fff;font:700 24px/1 Barlow,Arial,sans-serif}#barra{position:sticky;bottom:0;z-index:8;display:flex;justify-content:flex-end;align-items:flex-end;padding-right:24px}
 #barra .btn{margin-bottom:22px;background:#1faa53;color:#06210f;border-radius:99px;box-shadow:0 6px 0 #0c6a31;border:3px solid #fff;transition:transform .2s}#barra .btn:hover{transform:translateY(-3px)}
 @media(max-width:680px){#barra{height:auto;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid var(--ink)}#barra .btn{width:100%;margin:0;border:0;border-radius:8px}}
 </style>
@@ -292,6 +296,7 @@ footer{background:var(--fire);background:#c42c06;color:#fff;padding-block:22px 3
 </main>
 <footer><div class="in"><strong>El Fuego Games</strong><span>Parque das Nações, Santo André, SP</span><span>@elfuegogames</span><span class="leg">Preços e estoque são confirmados no atendimento. PlayStation, Nintendo Switch, iPhone, Pokémon, GTA e demais nomes são marcas de seus respectivos donos. Cena de GTA 6: ilustração original da loja, sem vínculo com a Rockstar Games.</span></div></footer>
 <dialog id="zoom" aria-label="Foto ampliada"><img src="logo.jpg" alt=""><button type="button" class="fx" aria-label="Fechar foto">×</button><div><p></p><a class="btn m" href="https://wa.me/5511992346138" target="_blank" rel="noopener">Quero igual no WhatsApp</a></div></dialog>
+<div id="aviso" role="status" hidden><p>O WhatsApp não abriu?</p><a href="#aviso">Abrir pelo navegador</a><button type="button" aria-label="Fechar aviso">×</button></div>
 <div id="barra"><a class="btn" data-wa="Olá! Vim pelo site e quero saber valor e estoque." href="https://wa.me/5511992346138" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.200A8.2 8.2 0 1 1 8.6 19Z"/></svg><span>Falar com a loja</span></a></div>
 
 <script>
@@ -309,7 +314,15 @@ const FEED=[
  ['pokemon','Pokémon TCG, 11 de julho'],
  ['ps5-pro','PS5 Pro, 2 de julho']];
 // ======================
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wa=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cel1=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),
+ // computador: abre a conversa direto no WhatsApp Web; celular: o toque abre o aplicativo (logo abaixo)
+ wa=t=>(cel1?`https://wa.me/${ZAP}?text=`:`https://web.whatsapp.com/send?phone=${ZAP}&text=`)+encodeURIComponent(t);
+let av;const topo=(()=>{try{return self===top}catch{return false}})();
+if(cel1&&topo)document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(!a)return;e.preventDefault();const t=new URL(a.href).searchParams.get('text')||'',x=$('#aviso');
+ x.hidden=true;x.querySelector('a').dataset.u=a.href;location.href=`whatsapp://send?phone=${ZAP}&text=${encodeURIComponent(t)}`;
+ clearTimeout(av);av=setTimeout(()=>{if(!document.hidden)x.hidden=false},3500)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(av);$('#aviso').hidden=true}});
+$('#aviso').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.href=a.dataset.u}else if(e.target.closest('button'))$('#aviso').hidden=true});
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 const hj=new Date();if(hj.getMonth()===11&&hj.getDate()>=10&&hj.getDate()<=24)$('#natal').hidden=false;
@@ -331,6 +344,12 @@ const fb=fogo('#fb',[['#ff7a1f',.44,2.1],['#ffc83d',.33,1.9],['#fff0b0',.2,1.6]]
 fogo('#fc',[['#8f1d02',.95,2.4],['#c42c06',.72,2.3]],16,2,-.02,1.02);
 if(!calmo){const vai=ms=>{for(const f of fogos)if(f.vis){f.sur+=(1-f.sur)*.05;f.des(ms/1000)}requestAnimationFrame(vai)};requestAnimationFrame(vai)}
 
+// a página sempre abre no topo; o menu rola sem mudar o endereço
+try{history.scrollRestoration='manual'}catch{}
+if(topo&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+if(topo){const z=()=>scrollTo({top:0,behavior:'instant'});let mexeu=false;for(const x of['pointerdown','wheel','touchstart','keydown'])addEventListener(x,()=>mexeu=true,{once:true,passive:true});z();addEventListener('load',()=>{if(!mexeu)z()});addEventListener('pageshow',e=>{if(!mexeu&&!e.persisted)z()})}
+document.addEventListener('click',e=>{const a=e.target.closest('header a[href^="#"]');if(!a)return;const s=$(a.hash);if(s){e.preventDefault();a.hash==='#inicio'?scrollTo({top:0,behavior:calmo?'auto':'smooth'}):s.scrollIntoView({behavior:calmo?'auto':'smooth'})}});
+
 // menu do celular
 const men=$('#men'),nav=$('#nav'),abre=v=>{nav.classList.toggle('on',v);men.setAttribute('aria-expanded',v);men.setAttribute('aria-label',v?'Fechar menu':'Abrir menu')};
 men.addEventListener('click',()=>abre(!nav.classList.contains('on')));nav.addEventListener('click',()=>abre(false));
@@ -342,7 +361,7 @@ const CAT=[
  {r:'iPhone',w:'17 PRO',st:'#10150f',si:'#ffffff',big:'#263024',b:'#ff8a4c',p:[507,322],n:'iPhone 17 Pro Max 256 GB',d:'Seminovo, original e sem detalhes. Pergunte também por outros modelos.',k:'iphone',m:'iPhone 17 Pro Max 256 GB'},
  {r:'Nintendo',w:'OLED',st:'#2b32b2',si:'#ffffff',big:'#4950d6',b:'#5a62f0',p:[467,360],n:'Nintendo Switch OLED lacrado',d:'Com Super Mario Bros. Wonder e 3 meses de Switch Online.',k:'switch',m:'Nintendo Switch OLED lacrado'},
  {r:'Coleção',w:'TCG',st:'#ffc83d',si:'#10150f',big:'#f0ad14',b:'#e8380d',p:[427,322],n:'Pokémon Parceiro Inicial Série 2',d:'Original Copag. Pergunte também pelas outras coleções de TCG.',k:'pokemon',m:'Pokémon Parceiro Inicial Série 2'}];
-$('.sel').innerHTML=CAT.map((c,i)=>`<button type="button" data-k="${i}">${c.r}</button>`).join('');
+$('.sel').innerHTML=CAT.map((c,i)=>`<button type="button" data-k="${i}" aria-label="${c.r}" style="--c:${c.b}">${c.r}</button>`).join('');
 $('#faces').innerHTML=CAT.map((c,i)=>`<g data-k="${i}"><circle cx="${c.p[0]}" cy="${c.p[1]+5}" r="20" fill="#10150f"/><circle class="t" cx="${c.p[0]}" cy="${c.p[1]}" r="18" fill="${c.b}" stroke="#10150f" stroke-width="4"/></g>`).join('');
 let at=0,auto=!calmo;
 const mostra=(i,forte)=>{at=(i+4)%4;const c=CAT[at],R=document.documentElement.style;
@@ -351,11 +370,16 @@ const mostra=(i,forte)=>{at=(i+4)%4;const c=CAT[at],R=document.documentElement.s
  $('#ficha h2').textContent=c.n;$('#ficha .d').textContent=c.d;
  $('#ir').href=wa(`Olá! Vim pelo site e quero saber valor e estoque: ${c.m}.`);$('#ir').className=c.si==='#ffffff'?'btn m':'btn';
  $$('.item').forEach((e,j)=>e.classList.toggle('on',j===at));$$('.sel button').forEach((e,j)=>e.setAttribute('aria-pressed',j===at));$$('#faces g').forEach((e,j)=>e.classList.toggle('on',j===at));
+ if(forte&&!auto)try{navigator.vibrate?.(14)}catch{}
  if(forte&&!calmo){fa.sur=1.35;fb.sur=1.9;for(let q=0;q<22;q++)fa.brasa();const k=$('#ctl');k.classList.remove('hit');void k.getBoundingClientRect();k.classList.add('hit')}};
 $('#inicio').addEventListener('click',e=>{const k=e.target.closest('[data-k]'),d=e.target.closest('[data-d]');if(k||d){auto=false;mostra(k?+k.dataset.k:at+ +d.dataset.d,true)}});
+let tx=null,ty=0;const pal=$('#palco');pal.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+pal.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4){auto=false;mostra(at+(dx<0?1:-1),true)}},{passive:true});
+if(!calmo&&'DeviceOrientationEvent'in window&&!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',e=>{if(e.gamma===null||!fa.vis)return;const k=v=>Math.max(-1,Math.min(1,v));pal.style.setProperty('--mx',k(e.gamma/28).toFixed(2));pal.style.setProperty('--my',k((e.beta-45)/35).toFixed(2))});
 $('.sel').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){auto=false;mostra(at+d,true);$$('.sel button')[at].focus()}});
-$('#inicio').addEventListener('focusin',()=>auto=false);mostra(0);
-setInterval(()=>{if(auto&&fa.vis&&!document.hidden)mostra(at+1,true)},5000);
+$('#inicio').addEventListener('focusin',()=>auto=false);const mede=()=>{const f=$('#ficha'),g=at;f.style.minHeight='';let m=0;for(const c of CAT){$('#ficha h2').textContent=c.n;$('#ficha .d').textContent=c.d;m=Math.max(m,f.offsetHeight)}$('#ficha h2').textContent=CAT[g].n;$('#ficha .d').textContent=CAT[g].d;f.style.minHeight=m+'px'};
+mostra(0);mede();document.fonts?.ready.then(mede);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;mede()}});
+setInterval(()=>{if(auto&&scrollY<60&&!document.hidden)mostra(at+1,true)},5000);
 if(!calmo){$('#inicio').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=$('#palco').getBoundingClientRect(),k=v=>Math.max(-1,Math.min(1,v)),s=$('#palco').style;s.setProperty('--mx',k((e.clientX-r.left-r.width/2)/r.width).toFixed(3));s.setProperty('--my',k((e.clientY-r.top-r.height/2)/r.height).toFixed(3))});
  $('#colecao').addEventListener('pointermove',e=>{const r=$('#holo').getBoundingClientRect(),s=$('#holo').style;s.setProperty('--hx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width)).toFixed(3));s.setProperty('--hy',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height)).toFixed(3))})}
 
@@ -372,10 +396,12 @@ const caixa=(i,rec)=>{const p=PS[i],disco=v('disco'),jogos=v('jogos');let d=p.d,
  if(rec&&p.k==='disco'&&jogos){d+=' Há também o pacote com Astro Bot e Gran Turismo 7.';x+=' Quero o pacote com Astro Bot e Gran Turismo 7.'}
  if(rec&&p.k==='pro'&&jogos)x+=' Quero incluir jogos.';
  $$('#estante button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);if(rec)b.classList.toggle('rec',j===i)});
- $('#det .cap').textContent=p.c;$('#det h3').textContent=p.n;$('#det .d').textContent=d;
+ $$('.bol i').forEach((b,j)=>b.classList.toggle('on',j===i));$('#det .cap').textContent=p.c;$('#det h3').textContent=p.n;$('#det .d').textContent=d;
  $('#det .btn').href=wa(`Olá! Vim pelo site e quero saber valor e estoque: ${p.n}, ${p.c}.${x}`)};
-const quiz=()=>caixa(v('forca')?3:v('disco')?2:v('jogos')?1:0,true);
-$('#quiz').addEventListener('change',quiz);$('#estante').addEventListener('click',e=>{const b=e.target.closest('button');if(b)caixa($$('#estante button').indexOf(b),b.classList.contains('rec'))});quiz();
+const est=$('#estante'),vai=(i,s)=>{if(est.scrollWidth>est.clientWidth+4){const b=est.children[i];est.scrollTo({left:b.offsetLeft-est.offsetLeft-(est.clientWidth-b.offsetWidth)/2,behavior:s&&!calmo?'smooth':'auto'})}};
+let pron=false,ts;const quiz=()=>{const i=v('forca')?3:v('disco')?2:v('jogos')?1:0;caixa(i,true);vai(i,pron);pron=true};
+est.addEventListener('scroll',()=>{clearTimeout(ts);ts=setTimeout(()=>{if(est.scrollWidth<=est.clientWidth+4)return;const m=est.getBoundingClientRect(),c=m.left+m.width/2;let k=0,d=1e9;[...est.children].forEach((b,i)=>{const q=b.getBoundingClientRect(),z=Math.abs(q.left+q.width/2-c);if(z<d){d=z;k=i}});if(est.children[k].getAttribute('aria-pressed')!=='true')caixa(k,est.children[k].classList.contains('rec'))},110)},{passive:true});
+$('#quiz').addEventListener('change',quiz);$('#estante').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=$$('#estante button').indexOf(b);caixa(i,b.classList.contains('rec'));vai(i,true)}});quiz();
 
 // mensagens
 const liga=(f,fn)=>{for(const x of['input','change'])$(f).addEventListener(x,fn);$(f).addEventListener('submit',e=>e.preventDefault());fn()};
@@ -389,7 +415,8 @@ liga('#monta',()=>{const pr=$('#monta [name=prod]:checked').value,q=$$('#monta [
 
 // o botão flutuante muda conforme a parte do site
 const CTX={inicio:['Falar com a loja','Olá! Vim pelo site e quero saber o que tem disponível hoje.'],prova:['Quero ser o próximo','Olá! Vi as entregas no site e quero ser o próximo. O que tem disponível hoje?'],pedido:['Fazer meu pedido','Olá! Vim pelo site e quero fazer um pedido.'],gta:['Quero jogar GTA 6','Olá! Vim pelo site e quero um PS5 para jogar GTA 6. Qual você indica?'],ps5:['Perguntar sobre PS5','Olá! Vim pelo site e quero saber valor e estoque de PS5.'],iphones:['Perguntar sobre iPhone','Olá! Vim pelo site e quero saber quais iPhones tem hoje.'],nintendo:['Perguntar sobre Nintendo','Olá! Vim pelo site e quero saber valor e estoque de Nintendo.'],colecao:['Perguntar sobre Pokémon','Olá! Vim pelo site e quero saber quais coleções de Pokémon tem hoje.'],vender:['Vender meu usado','Olá! Vim pelo site e quero vender um usado.'],feed:['Quero o que vi na foto','Olá! Vi as fotos no site e quero saber o que tem hoje.'],duvidas:['Tirar uma dúvida','Olá! Vim pelo site e tenho uma dúvida:'],fim:['Falar com a loja','Olá! Vim pelo site e quero comprar.']};
-const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const c=CTX[e.target.id],b=$('#barra .btn');b.querySelector('span').textContent=c[0];b.href=wa(c[1]);const t=$('header .btn');t.href=b.href;t.textContent=innerWidth>680?c[0]:'WhatsApp'}},{rootMargin:'-50% 0px -50% 0px'});
+const spy=id=>{const n=$('#nav');let a=null;$$('#nav a').forEach(x=>{const on=x.hash==='#'+id;on?(x.setAttribute('aria-current','true'),a=x):x.removeAttribute('aria-current')});if(a&&n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:calmo?'auto':'smooth'})};
+const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){spy(e.target.id);const c=CTX[e.target.id],b=$('#barra .btn');b.querySelector('span').textContent=c[0];b.href=wa(c[1]);const t=$('header .btn');t.href=b.href;t.textContent=innerWidth>680?c[0]:'WhatsApp'}},{rootMargin:'-50% 0px -50% 0px'});
 for(const id in CTX)ob.observe($('#'+id));
 
 // instagram
