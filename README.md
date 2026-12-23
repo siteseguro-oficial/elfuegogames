@@ -2,5 +2,5 @@
 
 Site de vendas da El Fuego Games (Santo André, SP). Página única em HTML, sem instalação.
 
-- Número do WhatsApp e posts do Instagram: bloco `EDITE AQUI` no fim do `index.html`. Os links `wa.me` do HTML também trazem o número como reserva.
+- Número do WhatsApp e fotos da loja: bloco `EDITE AQUI` no fim do `index.html`.
 - Imagens: mesma pasta. Para trocar, mantenha o nome do arquivo.

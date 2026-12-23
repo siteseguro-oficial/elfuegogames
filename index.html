@@ -111,15 +111,15 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:600;padding:10p
 
 <style>
 #prova{background:var(--ink);color:#fff}#prova .in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,6vw,90px);align-items:center}
-#prova .foto{display:block;background:#fff;color:var(--ink);padding:12px 12px 16px;border-radius:4px;transform:rotate(-4deg);text-decoration:none;font-weight:700;max-width:330px;margin:auto;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}#prova .foto:hover{transform:rotate(0) scale(1.03)}#prova .foto img{display:block;width:100%;margin-bottom:12px}
+#prova .foto{display:block;border:0;text-align:left;font:700 17px/1.4 Barlow,Arial,sans-serif;cursor:pointer;background:#fff;color:var(--ink);padding:12px 12px 16px;border-radius:4px;transform:rotate(-4deg);text-decoration:none;font-weight:700;max-width:330px;margin:auto;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}#prova .foto:hover{transform:rotate(0) scale(1.03)}#prova .foto img{display:block;width:100%;margin-bottom:12px}
 #prova h2{color:var(--sun)}.dias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
-.dias a{border:2px solid #4a574a;border-radius:8px;padding:16px;text-decoration:none;line-height:1.3;transition:.2s}.dias a:hover{border-color:var(--sun);transform:translateY(-4px)}.dias b{display:block;font:400 clamp(32px,4vw,52px)/1.1 Anton,Impact,sans-serif;color:var(--sun);white-space:nowrap}
-@media(max-width:760px){#prova .in{grid-template-columns:minmax(0,1fr)}#prova .foto{max-width:260px;order:2}.dias{gap:8px}.dias a{padding:12px 10px;font-size:15px}}
+.dias p{border:2px solid #4a574a;border-radius:8px;padding:16px;text-decoration:none;line-height:1.3;transition:.2s}.dias b{display:block;font:400 clamp(32px,4vw,52px)/1.1 Anton,Impact,sans-serif;color:var(--sun);white-space:nowrap}
+@media(max-width:760px){#prova .in{grid-template-columns:minmax(0,1fr)}#prova .foto{max-width:260px;order:2}.dias{gap:8px}.dias p{padding:12px 10px;font-size:15px}}
 </style>
 <section id="prova" class="band"><div class="in">
-  <a class="foto" href="https://www.instagram.com/elfuegogames/p/Dg-N0JbEayZ/" target="_blank" rel="noopener"><img src="ps5-disco-jogos.jpg" alt="Cliente segurando a caixa do PS5 com dois jogos">PS5 entregue em 15 de dezembro</a>
-  <div><h2>Três dias seguidos de cliente com PS5 na mão</h2><p class="lead">Está tudo no Instagram da loja, com data e foto. Toque no dia e confira antes de chamar.</p>
-  <div class="dias"><a href="https://www.instagram.com/elfuegogames/p/Dg-N0JbEayZ/" target="_blank" rel="noopener"><b>15 dez</b>ver entrega</a><a href="https://www.instagram.com/elfuegogames/p/DhBaee-MeeS/" target="_blank" rel="noopener"><b>16 dez</b>ver entrega</a><a href="https://www.instagram.com/elfuegogames/p/DhC5s4dBHIL/" target="_blank" rel="noopener"><b>17 dez</b>ver entrega</a></div>
+  <button type="button" class="foto" data-f="ps5-disco-jogos" data-t="PS5 entregue em 15 de dezembro"><img src="ps5-disco-jogos.jpg" alt="Cliente segurando a caixa do PS5 com dois jogos">PS5 entregue em 15 de dezembro</button>
+  <div><h2>Três dias seguidos de cliente com PS5 na mão</h2><p class="lead">Entregas de dezembro, fotografadas pela própria loja. O próximo pode ser o seu.</p>
+  <div class="dias"><p><b>15 dez</b>PS5 com 2 jogos</p><p><b>16 dez</b>dois PS5 no mesmo dia</p><p><b>17 dez</b>mais um PS5 entregue</p></div>
   <div class="acao" style="margin:0"><a class="btn m" data-wa="Olá! Vi as entregas no site e quero ser o próximo. O que tem disponível hoje?" href="https://wa.me/5511992346138" target="_blank" rel="noopener">Quero ser o próximo</a><span>12,7 mil seguidores no Instagram</span></div></div>
 </div></section>
 
@@ -182,18 +182,16 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 .mao>img{display:block;width:100%;max-width:620px}
 @supports(animation-timeline:view()){.mao>img{animation:entra linear both;animation-timeline:view();animation-range:entry 10% cover 45%}@keyframes entra{from{transform:translateX(-45%) rotate(-14deg)}to{transform:none}}}
 #iphones{background:var(--ink);color:#fff}#iphones h2{color:#ff9a5c}
-#bat{position:relative;height:84px;border:4px solid #fff;border-radius:16px;margin:28px 18px 10px 0;padding:6px}#bat::after{content:"";position:absolute;right:-16px;top:24px;width:9px;height:28px;background:#fff;border-radius:0 6px 6px 0}
-#bat b{display:flex;align-items:center;width:98%;height:100%;background:var(--mint);color:var(--ink);border-radius:8px;padding-left:18px;font:400 38px/1 Anton,Impact,sans-serif;white-space:nowrap}
-@supports(animation-timeline:view()){#bat b{animation:carga linear both;animation-timeline:view();animation-range:entry 0% cover 40%}@keyframes carga{from{width:80%}to{width:98%}}}
+.fic{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0;padding:0;list-style:none}.fic li{font:400 clamp(28px,3.6vw,42px)/1.1 Anton,Impact,sans-serif;color:var(--mint)}
 .obs{font-size:15px;color:#c3cdc4}
 .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.gr .t{grid-column:1/-1}
 @media(max-width:760px){.mao{grid-template-columns:minmax(0,1fr);padding-right:0}.mao>img{width:76%}.mao>div{padding-inline:16px}}
 </style>
 <section id="iphones" class="band"><div class="mao">
   <img src="c-iphone.webp" alt="Mão segurando um iPhone 17 Pro Max laranja" width="760" height="1084">
-  <div><h2>iPhone com a bateria às claras</h2>
-  <div id="bat"><b>98% de bateria</b></div>
-  <p class="obs">iPhone 17 Pro Max, 256 GB, original e sem detalhes. Seminovo anunciado em 30 de outubro de 2026.</p>
+  <div><h2>Seu próximo iPhone está aqui</h2>
+  <ul class="fic"><li>17 Pro Max</li><li>256 GB</li><li>Original</li></ul>
+  <p class="lead">Seminovo sem detalhes. Procura outro modelo? Diga qual e a loja responde com o que tem.</p>
   <form id="cel" class="gr">
     <label class="campo">Modelo<input id="i-modelo" placeholder="Ex.: 17 Pro Max"></label>
     <label class="campo">Memória<select id="i-mem"><option>Tanto faz</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option></select></label>
@@ -267,10 +265,10 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 <style>
 #feed{background:var(--ink);color:#fff}.perf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}.perf h2{color:var(--mint);overflow-wrap:anywhere}
 #grade{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding:4px max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) 18px;scroll-padding-inline:max(16px,4vw,calc((100vw - 1240px)/2 + 4vw));scrollbar-color:var(--mint) #2b332a}
-.post{flex:0 0 min(290px,72vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}.post>a{text-decoration:none;font-weight:600}.post .btn{margin-top:auto}#grade img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin-bottom:10px;transition:transform .3s}.post a:hover img{transform:translateY(-6px) rotate(-1deg)}
+.post{flex:0 0 min(290px,72vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}.post>button{border:0;background:none;color:inherit;padding:0;text-align:left;font:600 17px/1.4 Barlow,Arial,sans-serif;cursor:pointer}.post .btn{margin-top:auto}#zoom{border:0;padding:0;border-radius:10px;background:var(--ink);color:#fff;width:min(94vw,520px);max-height:94svh;overflow:auto}#zoom::backdrop{background:#0009}#zoom img{display:block;width:100%;max-height:66svh;object-fit:contain;background:#000}#zoom div{padding:16px;display:grid;gap:14px}#zoom p{font-weight:700;font-size:18px}#zoom .fx{position:absolute;top:10px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:#fff;font:700 26px/1 Barlow,Arial,sans-serif;cursor:pointer}#grade img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin-bottom:10px;transition:transform .3s}.post button:hover img{transform:translateY(-6px) rotate(-1deg)}
 .setas{display:flex;gap:10px;align-items:center}.setas button{width:54px;height:54px;border-radius:50%;border:2px solid var(--mint);background:none;color:var(--mint);font:700 24px/1 Barlow,Arial,sans-serif;cursor:pointer}.setas button:hover{background:var(--mint);color:var(--ink)}
 </style>
-<section id="feed" class="band"><div class="in perf"><div><h2>@elfuegogames</h2><p class="lead">12,7 mil seguidores acompanham as chegadas e entregas por lá.</p></div><div class="setas"><button type="button" aria-label="Fotos anteriores">←</button><button type="button" aria-label="Próximas fotos">→</button><a class="btn m" href="https://www.instagram.com/elfuegogames/" target="_blank" rel="noopener">Seguir</a></div></div><div id="grade" tabindex="0" aria-label="Posts do Instagram"></div></section>
+<section id="feed" class="band"><div class="in perf"><div><h2>@elfuegogames</h2><p class="lead">12,7 mil seguidores no Instagram. Toque na foto para ver de perto.</p></div><div class="setas"><button type="button" aria-label="Fotos anteriores">←</button><button type="button" aria-label="Próximas fotos">→</button></div></div><div id="grade" tabindex="0" aria-label="Posts do Instagram"></div></section>
 
 <style>
 #duvidas .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,5vw,72px)}
@@ -292,23 +290,24 @@ footer{background:var(--fire);background:#c42c06;color:#fff;padding-block:22px 3
 </div></div></section>
 <section id="fim" class="band"><div class="in"><h2>Escolheu? Chama a loja</h2><div class="acao"><a class="btn m" data-wa="Olá! Vim pelo site da El Fuego Games e quero comprar." href="https://wa.me/5511992346138" target="_blank" rel="noopener">Falar no WhatsApp</a><span>(11) 99234-6138</span></div></div><canvas id="fc" aria-hidden="true"></canvas></section>
 </main>
-<footer><div class="in"><strong>El Fuego Games</strong><span>Parque das Nações, Santo André, SP</span><a href="https://www.instagram.com/elfuegogames/" target="_blank" rel="noopener">@elfuegogames</a><span class="leg">Preços e estoque são confirmados no atendimento. PlayStation, Nintendo Switch, iPhone, Pokémon, GTA e demais nomes são marcas de seus respectivos donos. Cena de GTA 6: ilustração original da loja, sem vínculo com a Rockstar Games.</span></div></footer>
+<footer><div class="in"><strong>El Fuego Games</strong><span>Parque das Nações, Santo André, SP</span><span>@elfuegogames</span><span class="leg">Preços e estoque são confirmados no atendimento. PlayStation, Nintendo Switch, iPhone, Pokémon, GTA e demais nomes são marcas de seus respectivos donos. Cena de GTA 6: ilustração original da loja, sem vínculo com a Rockstar Games.</span></div></footer>
+<dialog id="zoom" aria-label="Foto ampliada"><img src="logo.jpg" alt=""><button type="button" class="fx" aria-label="Fechar foto">×</button><div><p></p><a class="btn m" href="https://wa.me/5511992346138" target="_blank" rel="noopener">Quero igual no WhatsApp</a></div></dialog>
 <div id="barra"><a class="btn" data-wa="Olá! Vim pelo site e quero saber valor e estoque." href="https://wa.me/5511992346138" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.200A8.2 8.2 0 1 1 8.6 19Z"/></svg><span>Falar com a loja</span></a></div>
 
 <script>
 {
 // ===== EDITE AQUI =====
 const ZAP='5511992346138';
-// Posts do Instagram: [endereço, foto, legenda]
+// Fotos da loja: [arquivo, legenda]
 const FEED=[
- ['p/Dg-N0JbEayZ','ps5-disco-jogos','PlayStation 5 entregue, 15 de dezembro'],
- ['p/Dgq07-EmWui','ps5-digital-jogos','Chegou reposição, 7 de dezembro'],
- ['p/DgIKwrmkYMS','ps5-disco','PS5 Slim 1 TB, 24 de novembro'],
- ['p/Df8nYJomUTr','ps5-digital','PS5 à pronta entrega, 19 de novembro'],
- ['p/Dff8WnUGXAu','switch','Nintendo Switch OLED, 8 de novembro'],
- ['p/DfHqoO8kfDy','iphone','iPhone 17 Pro Max, 30 de outubro'],
- ['p/DarTlxvkQtc','pokemon','Pokémon TCG, 11 de julho'],
- ['p/DaTJPlakYX-','ps5-pro','PS5 Pro, 2 de julho']];
+ ['ps5-disco-jogos','PlayStation 5 entregue, 15 de dezembro'],
+ ['ps5-digital-jogos','Chegou reposição, 7 de dezembro'],
+ ['ps5-disco','PS5 Slim 1 TB, 24 de novembro'],
+ ['ps5-digital','PS5 à pronta entrega, 19 de novembro'],
+ ['switch','Nintendo Switch OLED, 8 de novembro'],
+ ['iphone','iPhone 17 Pro Max, 30 de outubro'],
+ ['pokemon','Pokémon TCG, 11 de julho'],
+ ['ps5-pro','PS5 Pro, 2 de julho']];
 // ======================
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wa=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -340,7 +339,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});docume
 // controle: cada botão mostra um produto
 const CAT=[
  {r:'PS5',w:'PS5',st:'#7df0a8',si:'#10150f',big:'#57d788',b:'#2fbf6b',p:[467,284],n:'PS5 Slim Digital + 2 jogos',d:'825 GB, com Astro Bot e Gran Turismo 7. Também tem com disco e o Pro.',k:'digital2',m:'PS5 Slim Digital com 2 jogos'},
- {r:'iPhone',w:'17 PRO',st:'#10150f',si:'#ffffff',big:'#263024',b:'#ff8a4c',p:[507,322],n:'iPhone 17 Pro Max 256 GB',d:'Seminovo anunciado com bateria em 98% e sem detalhes.',k:'iphone',m:'iPhone 17 Pro Max 256 GB'},
+ {r:'iPhone',w:'17 PRO',st:'#10150f',si:'#ffffff',big:'#263024',b:'#ff8a4c',p:[507,322],n:'iPhone 17 Pro Max 256 GB',d:'Seminovo, original e sem detalhes. Pergunte também por outros modelos.',k:'iphone',m:'iPhone 17 Pro Max 256 GB'},
  {r:'Nintendo',w:'OLED',st:'#2b32b2',si:'#ffffff',big:'#4950d6',b:'#5a62f0',p:[467,360],n:'Nintendo Switch OLED lacrado',d:'Com Super Mario Bros. Wonder e 3 meses de Switch Online.',k:'switch',m:'Nintendo Switch OLED lacrado'},
  {r:'Coleção',w:'TCG',st:'#ffc83d',si:'#10150f',big:'#f0ad14',b:'#e8380d',p:[427,322],n:'Pokémon Parceiro Inicial Série 2',d:'Original Copag. Pergunte também pelas outras coleções de TCG.',k:'pokemon',m:'Pokémon Parceiro Inicial Série 2'}];
 $('.sel').innerHTML=CAT.map((c,i)=>`<button type="button" data-k="${i}">${c.r}</button>`).join('');
@@ -394,7 +393,10 @@ const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){co
 for(const id in CTX)ob.observe($('#'+id));
 
 // instagram
-$('#grade').innerHTML=FEED.map(([u,f,t])=>`<div class="post"><a href="https://www.instagram.com/elfuegogames/${u}/" target="_blank" rel="noopener"><img src="${f}.jpg" alt="Abrir post no Instagram" loading="lazy">${t}</a><a class="btn m" href="${wa(`Olá! Vi no site a foto "${t}" e quero saber se tem.`)}" target="_blank" rel="noopener">Quero igual</a></div>`).join('');
+$('#grade').innerHTML=FEED.map(([f,t])=>`<div class="post"><button type="button" data-f="${f}" data-t="${t}"><img src="${f}.jpg" alt="Ampliar foto" loading="lazy">${t}</button><a class="btn m" href="${wa(`Olá! Vi no site a foto "${t}" e quero saber se tem.`)}" target="_blank" rel="noopener">Quero igual</a></div>`).join('');
+// foto ampliada sem sair do site
+const zoom=$('#zoom');document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const im=zoom.querySelector('img');im.src=b.dataset.f+'.jpg';im.alt=b.dataset.t;zoom.querySelector('p').textContent=b.dataset.t;zoom.querySelector('a').href=wa(`Olá! Vi no site a foto "${b.dataset.t}" e quero saber se tem.`);zoom.showModal()});
+zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.closest('.fx'))zoom.close()});
 const rola=d=>$('#grade').scrollBy({left:d*304*2,behavior:calmo?'auto':'smooth'});
 $$('.setas button').forEach((b,i)=>b.addEventListener('click',()=>rola(i?1:-1)));
 $('#grade').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rola(e.key==='ArrowRight'?1:-1)}});
